@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login - Mom's Kitchen{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section style="height: 35vh; background: linear-gradient(135deg, #f39c12, #d35400); display: flex; align-items: center; justify-content: center; color: #fff; text-align: center;">
+    <div>
+        <h1 class="display-4 fw-bold">Login</h1>
+        <p class="lead">Access your account and manage your orders easily</p>
+    </div>
+</section>
+
+<!-- Login Form Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                <div class="card shadow-sm p-4">
+                    <h3 class="text-center mb-4">Sign In</h3>
+                    <form method="post" action="/login/">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Username</label>
+                            <input type="text" name="username" id="username" class="form-control" placeholder="Enter your username" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" name="password" id="password" class="form-control" placeholder="Enter your password" required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="remember" name="remember">
+                            <label class="form-check-label" for="remember">Remember Me</label>
+                        </div>
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-warning btn-lg">Login</button>
+                        </div>
+                        <p class="text-center">Forgot your password? <a href="/password-reset/">Reset here</a></p>
+                        <p class="text-center mt-2">Don't have an account? <a href="/signup/">Sign Up</a></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Styles -->
+<style>
+    body { font-family: 'Poppins', sans-serif; }
+    .card { border-radius: 0.75rem; transition: transform 0.3s, box-shadow 0.3s; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+    input:focus { box-shadow: 0 0 5px rgba(243, 156, 18, 0.5); border-color: #f39c12; }
+    .btn-warning { background-color: #f39c12; border: none; }
+    .btn-warning:hover { background-color: #d35400; }
+</style>
+
+{% endblock %}

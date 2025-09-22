@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Us - Mom's Kitchen{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section style="height: 40vh; background: linear-gradient(135deg, #f39c12, #d35400); display: flex; align-items: center; justify-content: center; color: #fff; text-align: center;">
+    <div>
+        <h1 class="display-4 fw-bold">Contact Us</h1>
+        <p class="lead">We would love to hear from you!</p>
+    </div>
+</section>
+
+<!-- Contact Form & Info -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Contact Info -->
+            <div class="col-md-5">
+                <h3>Get in Touch</h3>
+                <p>We are here to answer your questions and take orders.</p>
+                <p><strong>Address:</strong> 352/2 Patnipura, Indore, M.P., India</p>
+                <p><strong>Phone:</strong> +91 96853-36848</p>
+                <p><strong>Email:</strong> amanborasi00@gmail.com</p>
+            </div>
+            <!-- Contact Form -->
+            <div class="col-md-7">
+                <form method="post" action="/contact/submit/">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-warning btn-lg">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

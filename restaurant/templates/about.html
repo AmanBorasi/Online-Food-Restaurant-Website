@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us - Mom's Kitchen{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section style="height: 50vh; background: linear-gradient(135deg, #f39c12, #d35400); display: flex; align-items: center; justify-content: center; color: #fff; text-align: center;">
+    <div>
+        <h1 class="display-4 fw-bold">About Mom's Kitchen</h1>
+        <p class="lead">Serving fresh, delicious meals with love since 1995</p>
+    </div>
+</section>
+
+<!-- Our History Section -->
+<section class="py-5">
+    <div class="container text-center">
+        <h2 class="mb-4">Our Story</h2>
+        <p style="max-width: 700px; margin: auto; font-size: 1.1rem; line-height: 1.8;">
+            Established in 1995, Mom's Kitchen has been dedicated to serving authentic and freshly prepared vegetarian meals. 
+            What began as a small family venture has grown into a beloved culinary destination, keeping traditional flavors alive. 
+            Our passion for creating memorable dining experiences has earned us loyal customers and multiple awards for quality and service.
+        </p>
+    </div>
+</section>
+
+<!-- Our Services Section -->
+<section class="py-5 bg-light">
+    <div class="container text-center">
+        <h2 class="mb-5">Our Services</h2>
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-3">
+                <div class="card p-4 shadow-sm h-100">
+                    <i class="bi bi-cup-hot fs-1 mb-3 text-warning"></i>
+                    <h5>Dine-in Experience</h5>
+                    <p>Cozy ambiance for enjoying meals with family and friends.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card p-4 shadow-sm h-100">
+                    <i class="bi bi-truck fs-1 mb-3 text-warning"></i>
+                    <h5>Home Delivery</h5>
+                    <p>Quick and safe delivery of freshly prepared meals to your doorstep.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card p-4 shadow-sm h-100">
+                    <i class="bi bi-calendar-event fs-1 mb-3 text-warning"></i>
+                    <h5>Catering & Events</h5>
+                    <p>Customized menus for parties, events, and special occasions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Customer Reviews Section -->
+<section class="py-5">
+    <div class="container text-center">
+        <h2 class="mb-5">Customer Reviews</h2>
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-3">
+                <div class="card p-4 shadow-sm h-100 testimonial">
+                    <p>"Absolutely loved the food and the cozy atmosphere!"</p>
+                    <strong>- Priya K.</strong>
+                    <p class="text-warning">★★★★☆</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card p-4 shadow-sm h-100 testimonial">
+                    <p>"Fast delivery and amazing vegetarian dishes. Highly recommend!"</p>
+                    <strong>- Raj S.</strong>
+                    <p class="text-warning">★★★★★</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card p-4 shadow-sm h-100 testimonial">
+                    <p>"Mom's Kitchen is my favorite spot for fresh, healthy meals."</p>
+                    <strong>- Anjali M.</strong>
+                    <p class="text-warning">★★★★☆</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action Section -->
+<section class="py-5" style="background-color: #f39c12; color: #fff; text-align: center;">
+    <div class="container">
+        <h3 class="mb-3">Ready to Taste Our Delicious Meals?</h3>
+        <p class="mb-4">Explore our menu and order online today!</p>
+        <a href="{% url 'menu' %}" class="btn btn-dark btn-lg">View Menu</a>
+    </div>
+</section>
+
+<!-- Animations -->
+<script>
+    const cards = document.querySelectorAll('.card, .testimonial');
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting){
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.2 });
+    cards.forEach(card => observer.observe(card));
+</script>
+
+<style>
+    .card, .testimonial { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+    .card.visible, .testimonial.visible { opacity: 1; transform: translateY(0); }
+    .card:hover { transform: translateY(-10px); box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+</style>
+
+{% endblock %}
